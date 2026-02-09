@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Mi Amor</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #1a0f16;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --vinotinto: #4b0e1f;
+            --dorado: #d4af37;
+            --morado: #6a0dad;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--vinotinto), var(--morado));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: 2px;
+            color: var(--dorado);
+            animation: fadeIn 2s ease;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+            animation: fadeIn 3s ease;
+        }
+
+        /* Corazones flotando */
+        .heart {
+            position: absolute;
+            color: var(--dorado);
+            font-size: 22px;
+            opacity: 0.7;
+            animation: floatUp 6s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.4; }
+            50% { transform: translateY(-60px) scale(1.2); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 0.4; }
+        }
+
+        /* Galería */
+        .galeria {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .galeria h2 {
+            color: var(--dorado);
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        .fotos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .fotos img {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid var(--dorado);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.5s forwards;
+        }
+
+        .fotos img:nth-child(2) { animation-delay: 0.3s; }
+        .fotos img:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mensaje */
+        .mensaje {
+            padding: 60px 20px;
+            text-align: center;
+            background: var(--vinotinto);
+        }
+
+        .mensaje h2 {
+            color: var(--dorado);
+            margin-bottom: 20px;
+        }
+
+        .mensaje p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        /* Botón sorpresa */
+        .btn-sorpresa {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: var(--dorado);
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-sorpresa:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--dorado);
+        }
+
+        .mensaje-oculto {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: var(--dorado);
+            animation: fadeIn 1.5s ease;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #120a10;
+            color: var(--dorado);
+            font-size: 0.9rem;
+        }
+    </style>
+
+    <script>
+        function mostrarMensaje() {
+            document.getElementById("sorpresa").style.display = "block";
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Feliz Cumpleaños, Mi Amor</h1>
+        <p>Hoy celebro tu vida, tu luz y todo lo que significas para mí.</p>
+
+        <!-- Corazones -->
+        <span class="heart" style="top:20px; left:10%">♥</span>
+        <span class="heart" style="top:60px; left:80%">♥</span>
+        <span class="heart" style="top:120px; left:50%">♥</span>
+        <span class="heart" style="top:160px; left:30%">♥</span>
+    </header>
+
+    <section class="galeria">
+        <h2>Nuestros Momentos</h2>
+        <div class="fotos">
+            <img src="foto1.jpg" alt="Foto juntos">
+            <img src="foto2.jpg" alt="Foto juntos">
+            <img src="foto3.jpg" alt="Foto juntos">
+        </div>
+    </section>
+
+    <section class="mensaje">
+        <h2>Para Ti, Con Todo Mi Amor</h2>
+        <p>
+            Gracias por ser quien eres.  
+            Por tu risa, tu ternura, tu forma de ver el mundo.  
+            Hoy celebro tu vida y la suerte que tengo de caminar a tu lado.  
+            Que este nuevo año te traiga alegría, sueños cumplidos y momentos hermosos.  
+            Te amo más de lo que estas palabras pueden decir.
+        </p>
+
+        <button class="btn-sorpresa" onclick="mostrarMensaje()">Haz clic aquí</button>
+        <div id="sorpresa" class="mensaje-oculto">
+            Eres lo mejor que me ha pasado.
+        </div>
+    </section>
+
+    <footer>
+        Hecho con amor por Jaider ♥
+    </footer>
+
+</body>
+</html>
